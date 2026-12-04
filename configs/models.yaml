@@ -1,0 +1,78 @@
+version: 1
+
+vad_models:
+  silero_vad_v4:
+    engine: "silero_vad"
+    model_path: "models/silero_vad_v4/silero_vad.onnx"
+    window_size: 512                  # 32ms @ 16kHz
+    default_threshold: 0.50
+    default_min_speech_duration: 0.25
+    default_min_silence_duration: 0.25
+    default_max_speech_duration: 15.0
+    num_threads: 1
+    license: "MIT"
+    commercial_status: "commercial_approved"
+    license_notes: "snakers4/silero-vad 官方 MIT 许可，无附加商用限制"
+
+  silero_vad_v5:
+    engine: "silero_vad"
+    model_path: "models/silero_vad_v5/silero_vad_v5.onnx"
+    window_size: 512
+    default_threshold: 0.50
+    default_min_speech_duration: 0.25
+    default_min_silence_duration: 0.25
+    default_max_speech_duration: 15.0
+    num_threads: 1
+    license: "MIT"
+    commercial_status: "commercial_approved"
+    license_notes: "Silero VAD v5，MIT 许可，重点对比低频船舱噪声下抑制效果"
+
+  ten_vad:
+    engine: "ten_vad"
+    model_path: "models/ten_vad/ten-vad.onnx"
+    window_size: 256                  # 16ms @ 16kHz
+    default_threshold: 0.50
+    default_min_speech_duration: 0.25
+    default_min_silence_duration: 0.25
+    default_max_speech_duration: 15.0
+    num_threads: 1
+    license: "Modified-Apache-2.0"
+    commercial_status: "legal_review_required"
+    license_notes: "含不得与 Agora 竞争及赋能竞品条款，量产前需法务确认"
+
+kws_models:
+  kws_zh_en_3m_fp32:
+    precision: "fp32"
+    encoder: "models/kws-zh-en-3M-fp32/encoder-epoch-12-avg-2-chunk-16-left-64.onnx"
+    decoder: "models/kws-zh-en-3M-fp32/decoder-epoch-12-avg-2-chunk-16-left-64.onnx"
+    joiner: "models/kws-zh-en-3M-fp32/joiner-epoch-12-avg-2-chunk-16-left-64.onnx"
+    tokens: "models/kws-zh-en-3M-fp32/tokens.txt"
+    tokens_type: "ppinyin"             # ppinyin | fpinyin | cjkchar | phone+ppinyin | raw_tokens
+    num_threads: 1
+    license: "Apache-2.0"
+    commercial_status: "legal_review_required"
+    license_notes: "sherpa-onnx 官方标注权重为 Apache-2.0，建议法务留存仓库协议快照并复核训练数据风险"
+
+  kws_zh_en_3m_int8:
+    precision: "int8"
+    encoder: "models/kws-zh-en-3M-int8/encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx"
+    decoder: "models/kws-zh-en-3M-int8/decoder-epoch-12-avg-2-chunk-16-left-64.onnx"
+    joiner: "models/kws-zh-en-3M-int8/joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx"
+    tokens: "models/kws-zh-en-3M-int8/tokens.txt"
+    tokens_type: "ppinyin"
+    num_threads: 1
+    license: "Apache-2.0"
+    commercial_status: "legal_review_required"
+    license_notes: "zh-en-3M int8 量化版，重点对比与 fp32 的误唤醒率及 RK3588 CPU RTF"
+
+  kws_wenetspeech_3_3m_int8:
+    precision: "int8"
+    encoder: "models/kws-wenetspeech-3.3M/encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx"
+    decoder: "models/kws-wenetspeech-3.3M/decoder-epoch-12-avg-2-chunk-16-left-64.onnx"
+    joiner: "models/kws-wenetspeech-3.3M/joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx"
+    tokens: "models/kws-wenetspeech-3.3M/tokens.txt"
+    tokens_type: "ppinyin"
+    num_threads: 1
+    license: "Unspecified (WenetSpeech-derived)"
+    commercial_status: "baseline_only"
+    license_notes: "基于 WenetSpeech L 训练，未附独立商用授权，仅作效果对比基准"

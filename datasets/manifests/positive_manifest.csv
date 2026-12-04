@@ -1,0 +1,1 @@
+sample_id,wav_path,category,expected_keyword,keyword_role,acoustic_env,snr_db,speaker_id,keyword_start_s,keyword_end_s,notes

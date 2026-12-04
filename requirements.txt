@@ -1,0 +1,16 @@
+# 核心推理与音频采集（Windows x64 & RK3588 ARM64 Linux 通用）
+sherpa-onnx>=1.10.0
+sounddevice>=0.4.6
+numpy>=1.24.0
+scipy>=1.10.0
+soundfile>=0.12.1
+pyyaml>=6.0
+pypinyin>=0.50.0
+psutil>=5.9.0
+rich>=13.0.0
+
+# 可选高质量流式重采样（未安装时自动回退至 scipy/numpy）
+soxr>=0.3.7
+
+# 测试依赖
+pytest>=7.4.0

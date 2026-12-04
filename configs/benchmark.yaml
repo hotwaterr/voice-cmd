@@ -1,0 +1,60 @@
+version: 1
+models_registry: "configs/models.yaml"
+base_app_config: "configs/app.yaml"
+
+datasets:
+  positive_manifest: "datasets/manifests/positive_manifest.csv"
+  negative_manifest: "datasets/manifests/negative_manifest.csv"
+  match_tolerance_s: 1.5              # 正样本关键词结束后的匹配容差窗口
+
+execution:
+  num_workers: 4                      # 并发 Worker 进程数（按可用 CPU 核调整）
+  num_threads_per_worker: 1           # 每个 Worker 内部 ONNX 线程数，防止核争抢
+  output_dir: "outputs/reports"
+  save_false_alarm_clips: true        # 仅对负样本误唤醒与调试样本留存切片，节省磁盘
+  save_missed_positive_list: true
+
+matrix:
+  kws_models:
+    - "kws_zh_en_3m_fp32"
+    - "kws_zh_en_3m_int8"
+    - "kws_wenetspeech_3_3m_int8"
+  vad_models:
+    - "silero_vad_v4"
+    - "silero_vad_v5"
+    - "ten_vad"
+  pipeline_modes:
+    - "parallel"
+    - "vad_gated"
+  hpf_enabled:
+    - false
+    - true
+  param_grid:
+    - name: "strict_wake_loose_exit"
+      wake_boosting_score: 1.50
+      wake_trigger_threshold: 0.35
+      exit_boosting_score: 1.80
+      exit_trigger_threshold: 0.20
+      vad_threshold: 0.50
+    - name: "balanced"
+      wake_boosting_score: 1.50
+      wake_trigger_threshold: 0.30
+      exit_boosting_score: 1.80
+      exit_trigger_threshold: 0.22
+      vad_threshold: 0.50
+    - name: "high_recall"
+      wake_boosting_score: 1.60
+      wake_trigger_threshold: 0.25
+      exit_boosting_score: 2.00
+      exit_trigger_threshold: 0.18
+      vad_threshold: 0.45
+
+kpi_targets:
+  min_quiet_wake_tpr: 0.95            # 安静近场唤醒率 >= 95%
+  min_noisy_wake_tpr: 0.90            # 轻度噪声唤醒率 >= 90%
+  min_isolated_exit_recall: 0.95      # 孤立退出词召回率 >= 95%
+  min_embedded_exit_recall: 0.90      # 整句夹带退出词召回率 >= 90%
+  max_fa_per_72h: 1.0                 # 误唤醒率 <= 1 次 / 72 小时
+  max_latency_ms: 500.0               # 端到端延迟 <= 500ms
+  max_rtf: 0.30                       # 纯 CPU RTF < 0.30
+  max_rss_mb: 300.0                   # 峰值内存 < 300MB

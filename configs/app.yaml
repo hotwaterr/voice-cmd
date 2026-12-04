@@ -1,0 +1,49 @@
+version: 1
+models_registry: "configs/models.yaml"
+
+runtime:
+  kws_model_id: "kws_zh_en_3m_int8"
+  vad_model_id: "silero_vad_v5"
+  pipeline_mode: "parallel"           # parallel (模式A) | vad_gated (模式B)
+  pre_roll_ms: 400                    # 仅 mode=vad_gated 生效，建议 300~500ms
+
+audio:
+  device: null                        # null 表示系统默认，也可填设备索引或名称子串（如 "USB"）
+  target_sample_rate: 16000
+  frame_duration_ms: 100              # 每帧 1600 samples @ 16kHz
+  hpf:
+    enabled: true                     # 船舱低频引擎轰鸣高通滤波开关
+    cutoff_hz: 90.0                   # 建议 80~100Hz
+    order: 2                          # Butterworth SOS 阶数
+
+vad_params:
+  threshold: 0.50
+  min_speech_duration: 0.25
+  min_silence_duration: 0.30
+  max_speech_duration: 15.0
+
+keywords:
+  wake:
+    - text: "小智小智"
+      boosting_score: 1.50
+      trigger_threshold: 0.30         # 唤醒词偏严格，压低 72h 误唤醒
+      tokens_override: null           # 可选显式指定 token 串，如 "x iǎo zh ì x iǎo zh ì"
+  exit:
+    - text: "退下退下"
+      boosting_score: 1.80
+      trigger_threshold: 0.20         # 退出词适度放宽，保障整句夹带连读召回
+      tokens_override: null
+
+state_machine:
+  cooldown_ms: 1200                   # 防抖冷却期（1.2s）
+  silence_timeout_s: 0                # 0 表示关闭；实际可配如 30s
+  active_wake_policy: "refresh_timer" # ignore | refresh_timer
+  save_asr_segments: false            # ACTIVE 态下是否保存 VAD 切分语音段（调试用）
+  play_beep: true                     # 实时模式下是否播放状态切换提示音
+
+observability:
+  log_dir: "outputs/logs"
+  clips_dir: "outputs/clips"
+  save_evidence_clips: true
+  clip_pre_seconds: 2.0               # 触发前留存 2s
+  clip_post_seconds: 1.0              # 触发后留存 1s
