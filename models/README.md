@@ -11,15 +11,17 @@ models/
 ├── ten_vad/
 │   └── ten-vad.onnx
 ├── kws-zh-en-3M-fp32/
-│   ├── encoder-epoch-12-avg-2-chunk-16-left-64.onnx
-│   ├── decoder-epoch-12-avg-2-chunk-16-left-64.onnx
-│   ├── joiner-epoch-12-avg-2-chunk-16-left-64.onnx
-│   └── tokens.txt
+│   ├── encoder-epoch-13-avg-2-chunk-16-left-64.onnx
+│   ├── decoder-epoch-13-avg-2-chunk-16-left-64.onnx
+│   ├── joiner-epoch-13-avg-2-chunk-16-left-64.onnx
+│   ├── tokens.txt
+│   └── en.phone
 ├── kws-zh-en-3M-int8/
-│   ├── encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx
-│   ├── decoder-epoch-12-avg-2-chunk-16-left-64.onnx
-│   ├── joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx
-│   └── tokens.txt
+│   ├── encoder-epoch-13-avg-2-chunk-16-left-64.int8.onnx
+│   ├── decoder-epoch-13-avg-2-chunk-16-left-64.onnx
+│   ├── joiner-epoch-13-avg-2-chunk-16-left-64.int8.onnx
+│   ├── tokens.txt
+│   └── en.phone
 └── kws-wenetspeech-3.3M/
     ├── encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx
     ├── decoder-epoch-12-avg-2-chunk-16-left-64.onnx

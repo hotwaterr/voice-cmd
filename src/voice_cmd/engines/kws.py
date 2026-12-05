@@ -58,7 +58,7 @@ class SherpaKwsBackend:
             joiner=model_cfg.joiner,
             keywords_file=str(keywords_file),
             num_threads=int(num_threads or model_cfg.num_threads),
-            sample_rate=float(sample_rate),
+            sample_rate=int(sample_rate),
             provider="cpu",
         )
         self._stream = self._kws.create_stream()

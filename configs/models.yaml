@@ -43,9 +43,9 @@ vad_models:
 kws_models:
   kws_zh_en_3m_fp32:
     precision: "fp32"
-    encoder: "models/kws-zh-en-3M-fp32/encoder-epoch-12-avg-2-chunk-16-left-64.onnx"
-    decoder: "models/kws-zh-en-3M-fp32/decoder-epoch-12-avg-2-chunk-16-left-64.onnx"
-    joiner: "models/kws-zh-en-3M-fp32/joiner-epoch-12-avg-2-chunk-16-left-64.onnx"
+    encoder: "models/kws-zh-en-3M-fp32/encoder-epoch-13-avg-2-chunk-16-left-64.onnx"
+    decoder: "models/kws-zh-en-3M-fp32/decoder-epoch-13-avg-2-chunk-16-left-64.onnx"
+    joiner: "models/kws-zh-en-3M-fp32/joiner-epoch-13-avg-2-chunk-16-left-64.onnx"
     tokens: "models/kws-zh-en-3M-fp32/tokens.txt"
     tokens_type: "ppinyin"             # ppinyin | fpinyin | cjkchar | phone+ppinyin | raw_tokens
     num_threads: 1
@@ -55,9 +55,9 @@ kws_models:
 
   kws_zh_en_3m_int8:
     precision: "int8"
-    encoder: "models/kws-zh-en-3M-int8/encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx"
-    decoder: "models/kws-zh-en-3M-int8/decoder-epoch-12-avg-2-chunk-16-left-64.onnx"
-    joiner: "models/kws-zh-en-3M-int8/joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx"
+    encoder: "models/kws-zh-en-3M-int8/encoder-epoch-13-avg-2-chunk-16-left-64.int8.onnx"
+    decoder: "models/kws-zh-en-3M-int8/decoder-epoch-13-avg-2-chunk-16-left-64.onnx"
+    joiner: "models/kws-zh-en-3M-int8/joiner-epoch-13-avg-2-chunk-16-left-64.int8.onnx"
     tokens: "models/kws-zh-en-3M-int8/tokens.txt"
     tokens_type: "ppinyin"
     num_threads: 1

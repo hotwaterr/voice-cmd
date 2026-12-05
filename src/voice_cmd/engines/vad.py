@@ -100,7 +100,9 @@ class SherpaVadBackend:
         self._vad.flush()
 
     def clear(self) -> None:
-        self._vad.clear()
+        while not self._vad.empty():
+            self._vad.pop()
+        self._vad.reset()
 
     def reset(self) -> None:
         self._vad.reset()
